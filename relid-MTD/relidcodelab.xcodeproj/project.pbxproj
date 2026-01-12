@@ -1,0 +1,711 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		54F9BC1F492081B4F19A565A /* Pods_relidcodelab.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 563ADCC80C896A8D07D2252F /* Pods_relidcodelab.framework */; };
+		55872E5F2F06837C00160CC3 /* RELID.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55872E5D2F06837700160CC3 /* RELID.xcframework */; };
+		55872E602F06837C00160CC3 /* RELID.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 55872E5D2F06837700160CC3 /* RELID.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8754F42784E28F95826D3334 /* Pods_relidcodelab_relidcodelabUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3BD4A2F333876737E37307A0 /* Pods_relidcodelab_relidcodelabUITests.framework */; };
+		DEF8CABC318BF821D7FDC37C /* Pods_relidcodelabTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97BE4926DA750116920465F1 /* Pods_relidcodelabTests.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		557F4B4F2EF5554300C9BB6C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 557F4B302EF5554100C9BB6C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 557F4B372EF5554200C9BB6C;
+			remoteInfo = relidcodelab;
+		};
+		557F4B592EF5554300C9BB6C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 557F4B302EF5554100C9BB6C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 557F4B372EF5554200C9BB6C;
+			remoteInfo = relidcodelab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		557F4B8B2EF555F700C9BB6C /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				55872E602F06837C00160CC3 /* RELID.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		2ABD483DE8473A4E976759F1 /* Pods-relidcodelabTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelabTests.release.xcconfig"; path = "Target Support Files/Pods-relidcodelabTests/Pods-relidcodelabTests.release.xcconfig"; sourceTree = "<group>"; };
+		3BD4A2F333876737E37307A0 /* Pods_relidcodelab_relidcodelabUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_relidcodelab_relidcodelabUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		557F4B382EF5554200C9BB6C /* relidcodelab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = relidcodelab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		557F4B4E2EF5554300C9BB6C /* relidcodelabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = relidcodelabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		557F4B582EF5554300C9BB6C /* relidcodelabUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = relidcodelabUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		55872E5D2F06837700160CC3 /* RELID.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = RELID.xcframework; sourceTree = "<group>"; };
+		563ADCC80C896A8D07D2252F /* Pods_relidcodelab.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_relidcodelab.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		75FE7F43E1435029F8783B9C /* Pods-relidcodelabTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelabTests.debug.xcconfig"; path = "Target Support Files/Pods-relidcodelabTests/Pods-relidcodelabTests.debug.xcconfig"; sourceTree = "<group>"; };
+		97BE4926DA750116920465F1 /* Pods_relidcodelabTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_relidcodelabTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		9DA18904DED4F818EFB908E0 /* Pods-relidcodelab.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelab.release.xcconfig"; path = "Target Support Files/Pods-relidcodelab/Pods-relidcodelab.release.xcconfig"; sourceTree = "<group>"; };
+		A26426F503CD5B0E47938018 /* Pods-relidcodelab.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelab.debug.xcconfig"; path = "Target Support Files/Pods-relidcodelab/Pods-relidcodelab.debug.xcconfig"; sourceTree = "<group>"; };
+		BEE6CCE4B0BF0FAC734195A2 /* Pods-relidcodelab-relidcodelabUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelab-relidcodelabUITests.release.xcconfig"; path = "Target Support Files/Pods-relidcodelab-relidcodelabUITests/Pods-relidcodelab-relidcodelabUITests.release.xcconfig"; sourceTree = "<group>"; };
+		D2197BAF1AA735B7E6E59D99 /* Pods-relidcodelab-relidcodelabUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelab-relidcodelabUITests.debug.xcconfig"; path = "Target Support Files/Pods-relidcodelab-relidcodelabUITests/Pods-relidcodelab-relidcodelabUITests.debug.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		557F4B602EF5554300C9BB6C /* Exceptions for "relidcodelab" folder in "relidcodelab" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 557F4B372EF5554200C9BB6C /* relidcodelab */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		557F4B3A2EF5554200C9BB6C /* relidcodelab */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				557F4B602EF5554300C9BB6C /* Exceptions for "relidcodelab" folder in "relidcodelab" target */,
+			);
+			path = relidcodelab;
+			sourceTree = "<group>";
+		};
+		557F4B512EF5554300C9BB6C /* relidcodelabTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = relidcodelabTests;
+			sourceTree = "<group>";
+		};
+		557F4B5B2EF5554300C9BB6C /* relidcodelabUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = relidcodelabUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		557F4B352EF5554200C9BB6C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55872E5F2F06837C00160CC3 /* RELID.xcframework in Frameworks */,
+				54F9BC1F492081B4F19A565A /* Pods_relidcodelab.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		557F4B4B2EF5554300C9BB6C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEF8CABC318BF821D7FDC37C /* Pods_relidcodelabTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		557F4B552EF5554300C9BB6C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8754F42784E28F95826D3334 /* Pods_relidcodelab_relidcodelabUITests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2775AE3ACFD54E94F1A2A54A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				563ADCC80C896A8D07D2252F /* Pods_relidcodelab.framework */,
+				3BD4A2F333876737E37307A0 /* Pods_relidcodelab_relidcodelabUITests.framework */,
+				97BE4926DA750116920465F1 /* Pods_relidcodelabTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		557F4B2F2EF5554100C9BB6C = {
+			isa = PBXGroup;
+			children = (
+				55872E5D2F06837700160CC3 /* RELID.xcframework */,
+				557F4B3A2EF5554200C9BB6C /* relidcodelab */,
+				557F4B512EF5554300C9BB6C /* relidcodelabTests */,
+				557F4B5B2EF5554300C9BB6C /* relidcodelabUITests */,
+				557F4B392EF5554200C9BB6C /* Products */,
+				930ABA859D2919E9178BE424 /* Pods */,
+				2775AE3ACFD54E94F1A2A54A /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		557F4B392EF5554200C9BB6C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				557F4B382EF5554200C9BB6C /* relidcodelab.app */,
+				557F4B4E2EF5554300C9BB6C /* relidcodelabTests.xctest */,
+				557F4B582EF5554300C9BB6C /* relidcodelabUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		930ABA859D2919E9178BE424 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				A26426F503CD5B0E47938018 /* Pods-relidcodelab.debug.xcconfig */,
+				9DA18904DED4F818EFB908E0 /* Pods-relidcodelab.release.xcconfig */,
+				D2197BAF1AA735B7E6E59D99 /* Pods-relidcodelab-relidcodelabUITests.debug.xcconfig */,
+				BEE6CCE4B0BF0FAC734195A2 /* Pods-relidcodelab-relidcodelabUITests.release.xcconfig */,
+				75FE7F43E1435029F8783B9C /* Pods-relidcodelabTests.debug.xcconfig */,
+				2ABD483DE8473A4E976759F1 /* Pods-relidcodelabTests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		557F4B372EF5554200C9BB6C /* relidcodelab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 557F4B612EF5554300C9BB6C /* Build configuration list for PBXNativeTarget "relidcodelab" */;
+			buildPhases = (
+				CFD92AF96BEBCAC709448F44 /* [CP] Check Pods Manifest.lock */,
+				557F4B342EF5554200C9BB6C /* Sources */,
+				557F4B352EF5554200C9BB6C /* Frameworks */,
+				557F4B362EF5554200C9BB6C /* Resources */,
+				557F4B8B2EF555F700C9BB6C /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				557F4B3A2EF5554200C9BB6C /* relidcodelab */,
+			);
+			name = relidcodelab;
+			productName = relidcodelab;
+			productReference = 557F4B382EF5554200C9BB6C /* relidcodelab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		557F4B4D2EF5554300C9BB6C /* relidcodelabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 557F4B662EF5554300C9BB6C /* Build configuration list for PBXNativeTarget "relidcodelabTests" */;
+			buildPhases = (
+				2BCEC92D823755BC312A6536 /* [CP] Check Pods Manifest.lock */,
+				557F4B4A2EF5554300C9BB6C /* Sources */,
+				557F4B4B2EF5554300C9BB6C /* Frameworks */,
+				557F4B4C2EF5554300C9BB6C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				557F4B502EF5554300C9BB6C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				557F4B512EF5554300C9BB6C /* relidcodelabTests */,
+			);
+			name = relidcodelabTests;
+			productName = relidcodelabTests;
+			productReference = 557F4B4E2EF5554300C9BB6C /* relidcodelabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		557F4B572EF5554300C9BB6C /* relidcodelabUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 557F4B692EF5554300C9BB6C /* Build configuration list for PBXNativeTarget "relidcodelabUITests" */;
+			buildPhases = (
+				3216BCC9CFBAFCC4103E5BA9 /* [CP] Check Pods Manifest.lock */,
+				557F4B542EF5554300C9BB6C /* Sources */,
+				557F4B552EF5554300C9BB6C /* Frameworks */,
+				557F4B562EF5554300C9BB6C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				557F4B5A2EF5554300C9BB6C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				557F4B5B2EF5554300C9BB6C /* relidcodelabUITests */,
+			);
+			name = relidcodelabUITests;
+			productName = relidcodelabUITests;
+			productReference = 557F4B582EF5554300C9BB6C /* relidcodelabUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		557F4B302EF5554100C9BB6C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					557F4B372EF5554200C9BB6C = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					557F4B4D2EF5554300C9BB6C = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 557F4B372EF5554200C9BB6C;
+					};
+					557F4B572EF5554300C9BB6C = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 557F4B372EF5554200C9BB6C;
+					};
+				};
+			};
+			buildConfigurationList = 557F4B332EF5554100C9BB6C /* Build configuration list for PBXProject "relidcodelab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 557F4B2F2EF5554100C9BB6C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 557F4B392EF5554200C9BB6C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				557F4B372EF5554200C9BB6C /* relidcodelab */,
+				557F4B4D2EF5554300C9BB6C /* relidcodelabTests */,
+				557F4B572EF5554300C9BB6C /* relidcodelabUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		557F4B362EF5554200C9BB6C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		557F4B4C2EF5554300C9BB6C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		557F4B562EF5554300C9BB6C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		2BCEC92D823755BC312A6536 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-relidcodelabTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3216BCC9CFBAFCC4103E5BA9 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-relidcodelab-relidcodelabUITests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CFD92AF96BEBCAC709448F44 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-relidcodelab-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		557F4B342EF5554200C9BB6C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		557F4B4A2EF5554300C9BB6C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		557F4B542EF5554300C9BB6C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		557F4B502EF5554300C9BB6C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 557F4B372EF5554200C9BB6C /* relidcodelab */;
+			targetProxy = 557F4B4F2EF5554300C9BB6C /* PBXContainerItemProxy */;
+		};
+		557F4B5A2EF5554300C9BB6C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 557F4B372EF5554200C9BB6C /* relidcodelab */;
+			targetProxy = 557F4B592EF5554300C9BB6C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		557F4B622EF5554300C9BB6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A26426F503CD5B0E47938018 /* Pods-relidcodelab.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = relidcodelab/relidcodelab.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F78S5YW242;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = relidcodelab/Info.plist;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "$(PRODUCT_NAME) uses location to verify device security and detect insecure Wi-Fi networks.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.relidcodelab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		557F4B632EF5554300C9BB6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9DA18904DED4F818EFB908E0 /* Pods-relidcodelab.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = relidcodelab/relidcodelab.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F78S5YW242;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = relidcodelab/Info.plist;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "$(PRODUCT_NAME) uses location to verify device security and detect insecure Wi-Fi networks.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.relidcodelab;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		557F4B642EF5554300C9BB6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		557F4B652EF5554300C9BB6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		557F4B672EF5554300C9BB6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 75FE7F43E1435029F8783B9C /* Pods-relidcodelabTests.debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F78S5YW242;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.relidcodelabTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/relidcodelab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/relidcodelab";
+			};
+			name = Debug;
+		};
+		557F4B682EF5554300C9BB6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2ABD483DE8473A4E976759F1 /* Pods-relidcodelabTests.release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F78S5YW242;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.relidcodelabTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/relidcodelab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/relidcodelab";
+			};
+			name = Release;
+		};
+		557F4B6A2EF5554300C9BB6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D2197BAF1AA735B7E6E59D99 /* Pods-relidcodelab-relidcodelabUITests.debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F78S5YW242;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.relidcodelabUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = relidcodelab;
+			};
+			name = Debug;
+		};
+		557F4B6B2EF5554300C9BB6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BEE6CCE4B0BF0FAC734195A2 /* Pods-relidcodelab-relidcodelabUITests.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = F78S5YW242;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.relidcodelabUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = relidcodelab;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		557F4B332EF5554100C9BB6C /* Build configuration list for PBXProject "relidcodelab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				557F4B642EF5554300C9BB6C /* Debug */,
+				557F4B652EF5554300C9BB6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		557F4B612EF5554300C9BB6C /* Build configuration list for PBXNativeTarget "relidcodelab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				557F4B622EF5554300C9BB6C /* Debug */,
+				557F4B632EF5554300C9BB6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		557F4B662EF5554300C9BB6C /* Build configuration list for PBXNativeTarget "relidcodelabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				557F4B672EF5554300C9BB6C /* Debug */,
+				557F4B682EF5554300C9BB6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		557F4B692EF5554300C9BB6C /* Build configuration list for PBXNativeTarget "relidcodelabUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				557F4B6A2EF5554300C9BB6C /* Debug */,
+				557F4B6B2EF5554300C9BB6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 557F4B302EF5554100C9BB6C /* Project object */;
+}

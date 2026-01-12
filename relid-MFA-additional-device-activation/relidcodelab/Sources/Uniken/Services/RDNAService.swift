@@ -1,0 +1,313 @@
+//
+//  RDNAService.swift
+//  relidcodelab
+//
+//  Transformed from: reactnative/relid-initialize/src/uniken/services/rdnaService.ts
+//  Purpose: Simple wrapper for RELID SDK methods
+//  Architecture: Singleton pattern, direct SDK calls
+//
+
+import Foundation
+import RELID
+
+/// RDNAService - Simple wrapper for RELID SDK
+/// Focus: SDK integration teaching, not iOS architecture
+class RDNAService {
+
+    // MARK: - Singleton
+
+    static let shared = RDNAService()
+
+    private let rdna = RDNA.sharedInstance()
+
+    private init() {}
+
+    // MARK: - SDK Methods (Verified against RDNA.h)
+
+    /// Get SDK Version
+    /// - Returns: SDK version string (e.g., "3.2.0")
+    func getSDKVersion() -> String {
+        // ⚠️ Class method, call on RDNA class directly
+        return RDNA.getSDKVersion()
+    }
+
+    /// Initialize SDK (on background thread)
+    /// Loads connection profile automatically from agent_info.json
+    /// - Parameters:
+    ///   - cipherSpec: Cipher specification (default: "" - empty, SDK uses default)
+    ///   - cipherSalt: Cipher salt (default: "" - empty, SDK uses default)
+    ///   - loggingLevel: SDK logging level (default: .NO_LOGS)
+    ///   - completion: Completion handler called on main thread with RDNAError
+    func initialize(
+        cipherSpec: String = "",
+        cipherSalt: String = "",
+        loggingLevel: RDNALoggingLevel = .NO_LOGS,
+        completion: @escaping (RDNAError) -> Void
+    ) {
+        // Run SDK initialization on background thread to avoid blocking UI
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            guard let self = self else { return }
+
+            // Load connection profile from agent_info.json
+            let profile: ConnectionProfile
+            do {
+                profile = try ConnectionProfileParser.loadFromJSON()
+                print("RDNAService - Connection profile loaded successfully")
+                print("RelId: \(profile.relId)")
+                print("Host: \(profile.host)")
+                print("Port: \(profile.port)")
+            } catch {
+                // Connection profile parsing failed
+                let rdnaError = RDNAError()
+                rdnaError.longErrorCode = -1
+                rdnaError.errorCode = .ERR_INVALID_AGENT_INFO
+                rdnaError.errorString = "Failed to load connection profile: \(error.localizedDescription)"
+
+                // Return error on main thread
+                DispatchQueue.main.async {
+                    completion(rdnaError)
+                }
+                return
+            }
+
+            // ⚠️ Port conversion: String → UInt16
+            guard let portNumber = UInt16(profile.port) else {
+                let rdnaError = RDNAError()
+                rdnaError.longErrorCode = -1
+                rdnaError.errorCode = .ERR_INVALID_PORTNUM
+                rdnaError.errorString = "Invalid port number: \(profile.port)"
+
+                // Return error on main thread
+                DispatchQueue.main.async {
+                    completion(rdnaError)
+                }
+                return
+            }
+
+            // ⚠️ SDK requires NSNull() for optional parameters, NOT nil
+            // Check SDK_TYPE_MAPPINGS.md for details
+            let error = self.rdna.initialize(
+                profile.relId,
+                callbacks: RDNADelegateManager.shared,
+                gatewayHost: profile.host,
+                gatewayPort: portNumber,
+                cipherSpec: cipherSpec,
+                cipherSalt: cipherSalt,
+                proxySettings: nil,
+                rdnasslCertificate: nil,
+                dnsServerList: nil,
+                rdnaLoggingLevel: loggingLevel,
+                appContext:self  // ⚠️ Use NSNull(), NOT nil!
+            )
+
+            // Return result on main thread
+            DispatchQueue.main.async {
+                completion(error)
+            }
+        }
+    }
+
+    /// Take Action on Threats (MTD-SPECIFIC!)
+    /// - Parameter threats: Array of RDNAThreat objects with modified shouldProceedWithThreats values
+    /// - Returns: RDNAError indicating success or failure
+    func takeActionOnThreats(_ threats: [RDNAThreat]) -> RDNAError {
+        // ⚠️ Call SDK method directly - synchronous API
+        let error = rdna.takeAction(on: threats)
+        return error
+    }
+
+    // MARK: - MFA-Specific Methods (Verified against RDNA.h)
+
+    /// Set User - Submit username for MFA flow
+    /// - Parameter userName: Username to submit
+    /// - Returns: RDNAError indicating success or failure
+    func setUser(_ userName: String) -> RDNAError {
+        let error = rdna.setUser(userName)
+        return error
+    }
+
+    /// Set Activation Code - Submit activation code/OTP
+    /// - Parameter activationCode: Activation code/OTP to submit
+    /// - Returns: RDNAError indicating success or failure
+    func setActivationCode(_ activationCode: String) -> RDNAError {
+        let error = rdna.setActivationCode(activationCode)
+        return error
+    }
+
+    /// Resend Activation Code - Request new activation code
+    /// - Returns: RDNAError indicating success or failure
+    func resendActivationCode() -> RDNAError {
+        let error = rdna.resendActivationCode()
+        return error
+    }
+
+    /// Activate Using - Submit authentication method choice
+    /// Note: Swift renames this to activate(using:) due to NS_SWIFT_NAME
+    /// - Parameter choice: Authentication method (e.g., "Password", "TouchID", "FaceID")
+    /// - Returns: RDNAError indicating success or failure
+    func activateUsing(_ choice: String) -> RDNAError {
+        let error = rdna.activate(using: choice)
+        return error
+    }
+
+    /// Set User Consent for LDA - Submit biometric consent
+    /// - Parameters:
+    ///   - shouldEnrollLDA: Whether user consents to enroll LDA
+    ///   - challengeMode: Challenge operation mode
+    ///   - authenticationType: Type of LDA (fingerprint, face, etc.)
+    /// - Returns: RDNAError indicating success or failure
+    func setUserConsentForLDA(shouldEnrollLDA: Bool, challengeMode: RDNAChallengeOpMode, authenticationType: RDNALDACapabilities) -> RDNAError {
+        let error = rdna.setUserConsentForLDA(shouldEnrollLDA: shouldEnrollLDA, challengeMode: challengeMode, authenticationType: authenticationType)
+        return error
+    }
+
+    /// Set Password - Submit password (creation or verification)
+    /// Note: Swift renames challengeMode to challenge due to NS_SWIFT_NAME
+    /// - Parameters:
+    ///   - password: Password to submit
+    ///   - challengeMode: .CHALLENGE_OP_SET (creation) or .CHALLENGE_OP_VERIFY (verification)
+    /// - Returns: RDNAError indicating success or failure
+    func setPassword(_ password: String, challengeMode: RDNAChallengeOpMode) -> RDNAError {
+        let error = rdna.setPassword(password, challenge: challengeMode)
+        return error
+    }
+
+    /// Set Device Name - Submit device name
+    /// - Parameter deviceName: Device name to set
+    /// - Returns: RDNAError indicating success or failure
+    func setDeviceName(_ deviceName: String) -> RDNAError {
+        let error = rdna.setDeviceName(deviceName)
+        return error
+    }
+
+    /// Reset Auth State - Reset authentication flow to beginning
+    /// - Returns: RDNAError indicating success or failure
+    func resetAuthState() -> RDNAError {
+        let error = rdna.resetAuthState()
+        return error
+    }
+
+    /// Log Off - Logout user and terminate session
+    /// - Parameter userID: User ID to logout
+    /// - Returns: RDNAError indicating success or failure
+    func logOff(_ userID: String) -> RDNAError {
+        let error = rdna.logOff(userID)
+        return error
+    }
+
+    /// Terminate - Terminate SDK session
+    /// - Returns: RDNAError indicating success or failure
+    func terminate() -> RDNAError {
+        let error = rdna.terminate()
+        return error
+    }
+
+    // MARK: - Session Management Methods (MFA-SESSION-SPECIFIC!)
+
+    /// Extend Session Idle Timeout
+    /// Extends the current idle session timeout when session is eligible for extension.
+    /// Should be called in response to onSessionTimeOutNotification when sessionCanBeExtended = 1.
+    /// After calling, SDK will trigger onSessionExtensionResponse with the result.
+    /// - Returns: RDNAError indicating success or failure of the request (not the extension itself)
+    func extendSessionIdleTimeout() -> RDNAError {
+        print("RDNAService - Extending session idle timeout")
+        let error = rdna.extendSessionIdleTimeout()
+
+        if error.longErrorCode == 0 {
+            print("RDNAService - Session extension request successful, awaiting onSessionExtensionResponse")
+        } else {
+            print("RDNAService - Session extension request failed: \(error.errorString)")
+        }
+
+        return error
+    }
+
+    // MARK: - Additional Device Activation Methods (MFA-ADDITIONAL-DEVICE-SPECIFIC!)
+
+    /// Perform Verify Auth - Process new device activation via REL-ID Verify
+    /// This method initiates or cancels the REL-ID Verify device activation process.
+    /// When called with true, verification notifications are sent to registered devices.
+    /// When called with false, the verification process is cancelled.
+    /// - Parameter verifyAuthStatus: true = proceed with verification, false = cancel
+    /// - Returns: RDNAError indicating success or failure
+    func performVerifyAuth(_ verifyAuthStatus: Bool) -> RDNAError {
+        print("RDNAService - Performing verify auth with status: \(verifyAuthStatus)")
+        let error = rdna.performVerifyAuth(verifyAuthStatus)
+
+        if error.longErrorCode == 0 {
+            print("RDNAService - PerformVerifyAuth successful")
+        } else {
+            print("RDNAService - PerformVerifyAuth failed: \(error.errorString)")
+        }
+
+        return error
+    }
+
+    /// Fallback New Device Activation Flow
+    /// Provides alternative device activation when REL-ID Verify is unavailable or fails.
+    /// Initiates server-configured fallback challenge flow (typically activation code).
+    /// - Returns: RDNAError indicating success or failure
+    func fallbackNewDeviceActivationFlow() -> RDNAError {
+        print("RDNAService - Initiating fallback new device activation flow")
+        let error = rdna.fallbackNewDeviceActivationFlow()
+
+        if error.longErrorCode == 0 {
+            print("RDNAService - FallbackNewDeviceActivationFlow successful")
+        } else {
+            print("RDNAService - FallbackNewDeviceActivationFlow failed: \(error.errorString)")
+        }
+
+        return error
+    }
+
+    // MARK: - Notification Management Methods (MFA-ADDITIONAL-DEVICE-SPECIFIC!)
+
+    /// Get Notifications - Fetch notifications from server
+    /// Retrieves notifications for the current user session.
+    /// After successful call, SDK triggers onGetNotifications callback with notification data.
+    /// - getNotifications(_:withEnterpriseID:withStartIndex:withStartDate:withEndDate:)
+    /// - Parameters:
+    ///   - recordCount: Number of records to fetch (0 = all active notifications, -1 = all)
+    ///   - startIndex: Index to begin fetching from (must be >= 1)
+    ///   - startDate: Optional start date filter (empty string for no filter)
+    ///   - endDate: Optional end date filter (empty string for no filter)
+    /// - Returns: RDNAError indicating success or failure
+    func getNotifications(recordCount: Int = 0, startIndex: Int = 1, startDate: String = "", endDate: String = "") -> RDNAError {
+        print("RDNAService - Fetching notifications: recordCount=\(recordCount), startIndex=\(startIndex)")
+        let error = rdna.getNotifications(
+            Int32(recordCount),
+            withEnterpriseID: "",    // Optional enterprise ID
+            withStart: Int32(startIndex),
+            withStartDate: startDate,
+            withEndDate: endDate
+        )
+
+        if error.longErrorCode == 0 {
+            print("RDNAService - GetNotifications request successful, awaiting onGetNotifications callback")
+        } else {
+            print("RDNAService - GetNotifications failed: \(error.errorString)")
+        }
+
+        return error
+    }
+
+    /// Update Notification - Submit user action response for notification
+    /// Updates notification with user's selected action response.
+    /// After successful call, SDK triggers onUpdateNotification callback with update status.
+    /// - Parameters:
+    ///   - notificationID: The notification UUID to update
+    ///   - response: The action response value selected by user
+    /// - Returns: RDNAError indicating success or failure
+    func updateNotification(_ notificationID: String, response: String) -> RDNAError {
+        print("RDNAService - Updating notification: \(notificationID) with response: \(response)")
+        let error = rdna.updateNotification(notificationID, withResponse: response)
+
+        if error.longErrorCode == 0 {
+            print("RDNAService - UpdateNotification request successful, awaiting onUpdateNotification callback")
+        } else {
+            print("RDNAService - UpdateNotification failed: \(error.errorString)")
+        }
+
+        return error
+    }
+}
