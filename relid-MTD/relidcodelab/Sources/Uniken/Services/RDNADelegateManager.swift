@@ -320,4 +320,8 @@ class RDNADelegateManager: NSObject, RDNACallbacks {
     func onGetUserDetails(forSimBinding challengeOpMode: RDNAChallengeOpMode, response: RDNAChallengeResponse, error: RDNAError) {
        // Not used in this codelab. This may be used in a future one.
     }
+    
+    func onTelemetryTraceIDGenerated(_ traceID: String, error: RDNAError) {
+        
+    }
 }

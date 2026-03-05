@@ -52,27 +52,8 @@ class DashboardViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        setupEventHandlers()
         MenuViewController.setupSideMenu(for: self)
         updateSessionInfo()
-    }
-
-    // MARK: - Event Handlers
-
-    private func setupEventHandlers() {
-        // Handle credentials available for update
-        RDNADelegateManager.shared.onCredentialsAvailableForUpdate = { [weak self] userID, options, error in
-            print("DashboardVC - Credentials available for update: \(options)")
-
-            if error.longErrorCode == 0 {
-                // Success - store available credentials
-                CredentialUpdateManager.shared.setAvailableCredentials(options)
-                print("DashboardVC - Stored credentials, menu will show Update Password option")
-                // Menu will be refreshed when it's opened (viewDidLoad)
-            } else {
-                print("DashboardVC - Error getting credentials: \(error.errorString)")
-            }
-        }
     }
 
     // MARK: - Setup

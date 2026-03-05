@@ -427,21 +427,6 @@ class AppCoordinator {
             )
         }
 
-        RDNADelegateManager.shared.onGetDeviceName = { [weak self] userID, deviceName, response, error in
-            print("AppCoordinator - onGetDeviceName called")
-            // Auto-submit default device name for MFA codelab (simplified)
-            let defaultName = deviceName.isEmpty ? UIDevice.current.name : deviceName
-            let submitError = RDNAService.shared.setDeviceName(defaultName)
-
-            if submitError.longErrorCode != 0 {
-                print("AppCoordinator - Failed to set device name: \(submitError.errorString ?? "Unknown error")")
-                self?.showTutorialError(
-                    shortErrorCode: Int(submitError.errorCode.rawValue),
-                    longErrorCode: Int(submitError.longErrorCode),
-                    errorString: submitError.errorString ?? "Failed to set device name"
-                )
-            }
-        }
 
         RDNADelegateManager.shared.onUserLoggedIn = { [weak self] userID, response, error in
             print("AppCoordinator - onUserLoggedIn called")

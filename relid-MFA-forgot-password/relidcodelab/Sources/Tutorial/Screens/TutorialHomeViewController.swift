@@ -143,6 +143,8 @@ class TutorialHomeViewController: UIViewController {
 
     /// Handle initialize button press
     /// Transformed from: handleInitializePress() in RN (lines 76-126)
+    /// Handle initialize button press
+    /// Transformed from: handleInitializePress() in RN (lines 76-126)
     private func handleInitializePress() {
         if isInitializing { return }
 
@@ -151,11 +153,72 @@ class TutorialHomeViewController: UIViewController {
 
         print("TutorialHomeViewController - User clicked Initialize - Starting RDNA...")
 
-        // Call RDNAService.initialize() on background thread
+        // ========================================
+        // CONFIGURE SDK INITIALIZATION OPTIONS
+        // ========================================
+        // Customers: Customize this section based on your application requirements
+        // If you don't provide initOptions, the SDK will use default values
+
+        // OPTION 1: Use default configuration (recommended for most apps)
+        // Simply call: RDNAService.shared.initialize { error in ... }
+        // This uses: localeCode='', languageDirection=LTR, location required but not mandatory, telemetry disabled
+
+        // OPTION 2: Customize configuration for your app needs
+        // Example scenarios:
+
+        // Scenario A: Arabic/RTL language support
+        // let language = "ar"  // Get from your i18n system (e.g., NSLocalizedString, UserDefaults, Locale.current)
+        // let languageDirection: RDNALanguageDirection = ["ar", "he", "fa", "ur"].contains(language) ? .RDNA_LOCALE_RTL : .RDNA_LOCALE_LTR
+
+        // Scenario B: English/LTR language support (default)
+        let language = "en"  // TODO: Replace with dynamic language from your app's localization system
+        //let languageDirection = RDNALanguageDirection(rawValue: 0)!  // 0 = LTR (Left-to-Right), 1 = RTL (Right-to-Left)
+        
+        let languageDirection: RDNALanguageDirection = .LOCALE_LTR  // 0 = .LOCALE_LTR (Left-to-Right), 1 = .LOCALE_RTL (Right-to-Left)
+
+        // Scenario C: Location permission configuration
+        // Set based on your app's requirements for location-based risk analysis
+        let requireLocationPermission = true   // Does your app need location for fraud detection?
+        let locationIsMandatory = true        // If false, SDK works with limited functionality without location
+
+        // Scenario D: OpenTelemetry (OTel) configuration
+        // Enable only if your organization uses OpenTelemetry for distributed tracing
+        let enableTelemetry = false  // Set to true for enterprise monitoring and observability
+
+        // Build the initOptions configuration object
+        let initOptions = RDNAInitOptions()
+
+        // Language configuration
+        let langOptions = RDNAinternationalizationOptions()
+        langOptions.localeCode = language               // ISO 639-1 code: 'en', 'ar', 'es', 'fr', etc. (empty string defaults to 'en')
+        langOptions.localeName = language               // Display name for the locale
+        langOptions.languageDirection = languageDirection  // LTR or RTL
+        initOptions.internationalizationOptions = langOptions
+
+        // Permission configuration
+        let permOptions = RDNAPermissionOptions()
+        permOptions.isLocationPermissionRequired = requireLocationPermission
+        permOptions.isLocationPermissionMandatory = locationIsMandatory
+        initOptions.permissionOptions = permOptions
+
+        // OpenTelemetry configuration
+        let otelConfig = RDNAOtelConfig()
+        otelConfig.otelHTTPEndpointURL = enableTelemetry ? "https://your-otel-collector.example.com" : ""
+        otelConfig.enableEncoding = ""
+        otelConfig.disableTrace = enableTelemetry ? 0 : 1  // 0 = enabled, 1 = disabled
+        otelConfig.otelTraceFlushTimeout = 0
+        initOptions.otelConfig = otelConfig
+
+        print("TutorialHomeViewController - Initializing with custom options")
+        print("Language: \(language), Direction: \(languageDirection.rawValue)")
+        print("Location Required: \(requireLocationPermission), Mandatory: \(locationIsMandatory)")
+
+        // Call RDNAService.initialize() with custom configuration
+        // Pass initOptions to customize SDK behavior
+        // Or call without parameters: RDNAService.shared.initialize { ... } to use defaults
         // Connection profile is loaded automatically inside RDNAService
         // Completion handler is called on main thread automatically
-        // Uses default parameters (empty strings) to match RN implementation
-        RDNAService.shared.initialize() { [weak self] error in
+        RDNAService.shared.initialize(initOptions: initOptions) { [weak self] error in
             // This completion is already on main thread (handled by RDNAService)
 
             // Check error response (RN: .then()/.catch() pattern lines 94-125)

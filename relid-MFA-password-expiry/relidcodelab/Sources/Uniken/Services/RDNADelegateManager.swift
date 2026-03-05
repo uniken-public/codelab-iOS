@@ -70,8 +70,6 @@ class RDNADelegateManager: NSObject, RDNACallbacks {
     var onGetUserConsentForLDA: ((_ userID: String, _ challengeMode: RDNAChallengeOpMode, _ authenticationType: RDNALDACapabilities, _ response: RDNAChallengeResponse, _ error: RDNAError) -> Void)?
 
     /// Closure invoked when SDK requests device name
-    /// MFA-SPECIFIC: Navigate to device name input screen
-    var onGetDeviceName: ((_ userID: String, _ deviceName: String, _ response: RDNAChallengeResponse, _ error: RDNAError) -> Void)?
 
     /// Closure invoked when user successfully logs in
     /// MFA-SPECIFIC: Navigate to DashboardScreen
@@ -190,10 +188,6 @@ class RDNADelegateManager: NSObject, RDNACallbacks {
     }
 
     func getDeviceName(_ userID: String, deviceName: String, response: RDNAChallengeResponse, error: RDNAError) {
-        // MFA-SPECIFIC: SDK requests device name
-        DispatchQueue.main.async { [weak self] in
-            self?.onGetDeviceName?(userID, deviceName, response, error)
-        }
     }
 
     func getEmailOTP(userID: String, verificationKey: String, attemptsLeft: Int32, response: RDNAChallengeResponse, error: RDNAError) {
@@ -476,5 +470,9 @@ class RDNADelegateManager: NSObject, RDNACallbacks {
 
     func onGetUserDetails(forSimBinding challengeOpMode: RDNAChallengeOpMode, response: RDNAChallengeResponse, error: RDNAError) {
        // Not used in this codelab. This may be used in a future one.
+    }
+    
+    func onTelemetryTraceIDGenerated(_ traceID: String, error: RDNAError) {
+        
     }
 }

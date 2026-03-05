@@ -10,6 +10,7 @@
 		54F9BC1F492081B4F19A565A /* Pods_relidcodelab.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 563ADCC80C896A8D07D2252F /* Pods_relidcodelab.framework */; };
 		8754F42784E28F95826D3334 /* Pods_relidcodelab_relidcodelabUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3BD4A2F333876737E37307A0 /* Pods_relidcodelab_relidcodelabUITests.framework */; };
 		DEF8CABC318BF821D7FDC37C /* Pods_relidcodelabTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97BE4926DA750116920465F1 /* Pods_relidcodelabTests.framework */; };
+		RELID_FRAMEWORK_REF /* RELID.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = RELID_FILE_REF /* RELID.xcframework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,6 +56,7 @@
 		A26426F503CD5B0E47938018 /* Pods-relidcodelab.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelab.debug.xcconfig"; path = "Target Support Files/Pods-relidcodelab/Pods-relidcodelab.debug.xcconfig"; sourceTree = "<group>"; };
 		BEE6CCE4B0BF0FAC734195A2 /* Pods-relidcodelab-relidcodelabUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelab-relidcodelabUITests.release.xcconfig"; path = "Target Support Files/Pods-relidcodelab-relidcodelabUITests/Pods-relidcodelab-relidcodelabUITests.release.xcconfig"; sourceTree = "<group>"; };
 		D2197BAF1AA735B7E6E59D99 /* Pods-relidcodelab-relidcodelabUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-relidcodelab-relidcodelabUITests.debug.xcconfig"; path = "Target Support Files/Pods-relidcodelab-relidcodelabUITests/Pods-relidcodelab-relidcodelabUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		RELID_FILE_REF /* RELID.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = RELID.xcframework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -108,6 +110,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				54F9BC1F492081B4F19A565A /* Pods_relidcodelab.framework in Frameworks */,
+				RELID_FRAMEWORK_REF /* RELID.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
